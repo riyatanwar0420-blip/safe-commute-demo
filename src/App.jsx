@@ -20,6 +20,10 @@ import {
   Siren,
   X,
   Building2,
+  Shield,
+  ChevronRight,
+  Lock,
+  Sparkles,
 } from 'lucide-react';
 
 const COUNTDOWN_SECONDS = 15;
@@ -30,7 +34,7 @@ const INITIAL_RIDERS = [
     empId: 'EMP-4821',
     name: 'Ananya Deshmukh',
     initials: 'AD',
-    avatarTone: 'bg-slate-800 text-white',
+    avatarTone: 'bg-gradient-to-br from-pink-500 to-rose-600 text-white',
     role: 'Senior Product Analyst',
     department: 'Enterprise Risk',
     hub: 'Gurugram',
@@ -64,7 +68,7 @@ const INITIAL_RIDERS = [
     empId: 'EMP-5190',
     name: 'Meera Nair',
     initials: 'MN',
-    avatarTone: 'bg-indigo-900 text-white',
+    avatarTone: 'bg-gradient-to-br from-fuchsia-500 to-pink-600 text-white',
     role: 'Staff Site Reliability Engineer',
     department: 'Cloud Infrastructure',
     hub: 'Bengaluru',
@@ -98,7 +102,7 @@ const INITIAL_RIDERS = [
     empId: 'EMP-3944',
     name: 'Priya Malhotra',
     initials: 'PM',
-    avatarTone: 'bg-sky-900 text-white',
+    avatarTone: 'bg-gradient-to-br from-rose-400 to-pink-500 text-white',
     role: 'Finance Operations Lead',
     department: 'Global Treasury',
     hub: 'Gurugram',
@@ -132,7 +136,7 @@ const INITIAL_RIDERS = [
     empId: 'EMP-6028',
     name: 'Kavya Subramanian',
     initials: 'KS',
-    avatarTone: 'bg-teal-900 text-white',
+    avatarTone: 'bg-gradient-to-br from-purple-500 to-pink-500 text-white',
     role: 'Data Science Manager',
     department: 'Fraud Analytics',
     hub: 'Bengaluru',
@@ -166,7 +170,7 @@ const INITIAL_RIDERS = [
     empId: 'EMP-4475',
     name: 'Riya Chatterjee',
     initials: 'RC',
-    avatarTone: 'bg-slate-700 text-white',
+    avatarTone: 'bg-gradient-to-br from-slate-700 to-rose-700 text-white',
     role: 'Customer Escalation Lead',
     department: 'APAC Support',
     hub: 'Gurugram',
@@ -201,7 +205,7 @@ const INITIAL_RIDERS = [
     empId: 'EMP-5712',
     name: 'Sneha Kulkarni',
     initials: 'SK',
-    avatarTone: 'bg-stone-800 text-white',
+    avatarTone: 'bg-gradient-to-br from-pink-400 to-fuchsia-600 text-white',
     role: 'Security Operations Analyst',
     department: 'SOC Night Shift',
     hub: 'Bengaluru',
@@ -572,38 +576,38 @@ export default function App() {
 
   const countdownStroke =
     countdown <= 4
-      ? '#DC2626'
+      ? 'url(#ring-danger)'
       : countdown <= 8
-        ? '#D97706'
-        : '#0F172A';
+        ? 'url(#ring-amber)'
+        : 'url(#ring-rose)';
 
-  const statusTextColor = (status) => {
+  const getStatusPillClasses = (status) => {
     switch (status) {
       case 'Safe Arrival Confirmed':
-        return 'text-emerald-700';
+        return 'bg-emerald-50 text-emerald-700 border-emerald-200/80';
       case 'Awaiting Confirmation':
-        return 'text-amber-700';
+        return 'bg-amber-50 text-amber-800 border-amber-200/90';
       case 'Escalation Active':
-        return 'text-red-700';
+        return 'bg-red-50 text-red-700 border-red-200/90';
       case 'En Route':
-        return 'text-sky-800';
+        return 'bg-pink-50 text-pink-700 border-pink-200/80';
       default:
-        return 'text-slate-600';
+        return 'bg-slate-100/80 text-slate-600 border-slate-200/80';
     }
   };
 
   const renderStatusIcon = (status) => {
     switch (status) {
       case 'Safe Arrival Confirmed':
-        return <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />;
+        return <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />;
       case 'Awaiting Confirmation':
-        return <Clock className="h-4 w-4 text-amber-600 shrink-0" />;
+        return <Clock className="h-3.5 w-3.5 text-amber-600 shrink-0" />;
       case 'Escalation Active':
-        return <AlertTriangle className="h-4 w-4 text-red-600 shrink-0" />;
+        return <AlertTriangle className="h-3.5 w-3.5 text-red-600 shrink-0" />;
       case 'En Route':
-        return <Navigation className="h-4 w-4 text-sky-700 shrink-0" />;
+        return <Navigation className="h-3.5 w-3.5 text-pink-600 shrink-0" />;
       default:
-        return <Car className="h-4 w-4 text-slate-400 shrink-0" />;
+        return <Car className="h-3.5 w-3.5 text-slate-400 shrink-0" />;
     }
   };
 
@@ -620,22 +624,35 @@ export default function App() {
         : 'Step 3 of 3 · Security Patrol Dispatched';
 
   return (
-    <div className="min-h-screen bg-[#F6F7F9] text-slate-900 flex flex-col">
-      {/* Top Bar Contract: 3 zones — wordmark, 3 single-line nav links, 1 primary action */}
-      <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
+    <div className="min-h-screen bg-[#FCF6F9] text-slate-900 flex flex-col relative overflow-x-clip">
+      {/* Subtle Ambient Baby-Pink Mesh Glow Behind Canvas */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      >
+        <div className="absolute -top-32 -left-24 h-[460px] w-[460px] rounded-full bg-pink-200/35 blur-3xl" />
+        <div className="absolute top-24 right-0 h-[520px] w-[520px] rounded-full bg-rose-200/25 blur-3xl" />
+        <div className="absolute bottom-0 left-1/3 h-[380px] w-[620px] rounded-full bg-fuchsia-100/30 blur-3xl" />
+      </div>
+
+      {/* Sleek Dark-Slate Command Center Header */}
+      <header className="sticky top-0 z-40 bg-[#0D111C]/95 backdrop-blur-md border-b border-pink-200/15 shadow-[0_8px_30px_-14px_rgba(15,23,42,0.65)]">
         <div className="max-w-[1380px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
           <button
             type="button"
             onClick={() => setActiveView('admin')}
-            className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded"
+            className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D111C] rounded"
             style={{ fontFamily: 'var(--font-display)' }}
           >
+            <span className="h-8 w-8 rounded-lg bg-gradient-to-br from-pink-400 via-rose-400 to-fuchsia-500 flex items-center justify-center shadow-[0_0_20px_-4px_rgba(244,114,182,0.75)]">
+              <Shield className="h-4 w-4 text-white" strokeWidth={2.2} />
+            </span>
             SafeCommute
           </button>
 
           <nav
             aria-label="Primary Views"
-            className="flex items-center gap-6 md:gap-8 overflow-x-auto no-scrollbar"
+            className="flex items-center gap-2 md:gap-3 overflow-x-auto"
           >
             {[
               { id: 'admin', label: 'Admin Roster' },
@@ -645,7 +662,7 @@ export default function App() {
               },
               {
                 id: 'command',
-                label: escalationStage > 0 ? 'Command Center (!)' : 'Command Center',
+                label: escalationStage > 0 ? 'Command Center · Alert' : 'Command Center',
               },
             ].map((tab) => {
               const isActive = activeView === tab.id;
@@ -654,17 +671,17 @@ export default function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveView(tab.id)}
-                  className={`relative py-5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 rounded ${
+                  className={`relative px-3.5 py-2 text-sm font-medium rounded-lg whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 ${
                     isActive
-                      ? 'text-slate-950'
-                      : 'text-slate-500 hover:text-slate-900'
+                      ? 'text-white bg-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   <span className={tab.id === 'rider' && timerRunning ? 'tabular-nums' : ''}>
                     {tab.label}
                   </span>
                   {isActive && (
-                    <span className="absolute left-0 right-0 bottom-0 h-0.5 bg-slate-900" />
+                    <span className="absolute left-3 right-3 -bottom-[11px] h-[2px] rounded-full bg-gradient-to-r from-pink-400 via-rose-300 to-fuchsia-400" />
                   )}
                 </button>
               );
@@ -675,7 +692,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleResetDemo}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-pink-50 bg-white/10 hover:bg-gradient-to-r hover:from-pink-500 hover:to-rose-500 border border-pink-200/25 hover:border-transparent rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset Demo
@@ -689,16 +706,18 @@ export default function App() {
         <div
           role="alert"
           aria-live="assertive"
-          className="bg-red-700 text-white border-b border-red-800"
+          className="bg-gradient-to-r from-rose-700 via-red-700 to-pink-700 text-white border-b border-rose-800/80 shadow-[0_12px_32px_-12px_rgba(190,18,60,0.65)]"
         >
           <div className="max-w-[1380px] mx-auto px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-start sm:items-center gap-3 min-w-0">
-              <Siren className="h-5 w-5 shrink-0 mt-0.5 sm:mt-0 text-white" />
+            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+              <span className="h-9 w-9 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                <Siren className="h-5 w-5 text-white" />
+              </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold leading-snug">
+                <p className="text-sm font-semibold leading-snug tracking-tight">
                   Doorstep Handshake Escalation Active — {escalatedRider.name} ({escalatedRider.cabNumber})
                 </p>
-                <p className="text-xs text-red-100 mt-0.5 tabular-nums">
+                <p className="text-xs text-rose-100 mt-0.5 tabular-nums">
                   {activeEscalationStepLabel} · {escalatedRider.hub} ({escalatedRider.dropArea}) · Emergency Contact: {escalatedRider.emergencyContactName}
                 </p>
               </div>
@@ -708,7 +727,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setActiveView('command')}
-                  className="px-3.5 py-2 text-xs font-semibold bg-red-800 hover:bg-red-900 text-white rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-3.5 py-2 text-xs font-semibold bg-white/15 hover:bg-white/25 border border-white/25 text-white rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Open Command Center
                 </button>
@@ -716,7 +735,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleResetDemo}
-                className="px-3.5 py-2 text-xs font-semibold bg-white text-red-800 hover:bg-red-50 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-3.5 py-2 text-xs font-semibold bg-white text-rose-700 hover:bg-pink-50 rounded-lg shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Reset Demo
               </button>
@@ -726,13 +745,17 @@ export default function App() {
       )}
 
       {/* Main Content Workspace */}
-      <main className="flex-1 max-w-[1380px] w-full mx-auto px-6 py-8">
+      <main className="flex-1 max-w-[1380px] w-full mx-auto px-6 py-8 md:py-10">
         {/* VIEW 1: ADMIN PRE-SCHEDULED ROSTER */}
         {activeView === 'admin' && (
           <div className="space-y-8">
-            {/* Section Title & Subtitle */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            {/* Hero Header */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
               <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-pink-100 via-rose-100 to-fuchsia-100 border border-pink-200/80 text-[11px] font-semibold text-pink-800 mb-3 shadow-xs">
+                  <Sparkles className="h-3 w-3 text-pink-600" />
+                  Women&apos;s Night-Shift Protection
+                </div>
                 <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900">
                   Admin Pre-Scheduled Roster
                 </h1>
@@ -744,7 +767,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleSimulateDropoff(selectedRider.id)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-600 hover:to-rose-600 rounded-xl shadow-[0_10px_24px_-10px_rgba(219,39,119,0.65)] hover:shadow-[0_12px_28px_-10px_rgba(219,39,119,0.8)] hover:-translate-y-px transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Simulate Drop-off
                   <ArrowRight className="h-4 w-4" />
@@ -752,28 +775,45 @@ export default function App() {
               </div>
             </div>
 
-            {/* Clean KPI Strip with Hairline Dividers */}
+            {/* Clean KPI Cards */}
             <section
               aria-label="Shift Summary Metrics"
-              className="grid grid-cols-2 lg:grid-cols-4 bg-white border border-slate-200 rounded-lg divide-y lg:divide-y-0 lg:divide-x divide-slate-200"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
             >
-              <div className="p-5">
-                <p className="text-xs font-medium text-slate-500">Scheduled Night Drops</p>
-                <p className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">
+              <div className="group bg-white/90 backdrop-blur-sm border border-pink-100/90 hover:border-pink-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_26px_-14px_rgba(236,72,153,0.18)] hover:shadow-[0_14px_30px_-14px_rgba(236,72,153,0.28)] transition-all duration-200">
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-medium text-slate-500">Scheduled Night Drops</p>
+                  <span className="h-8 w-8 rounded-lg bg-gradient-to-br from-pink-50 to-rose-100 border border-pink-200/60 flex items-center justify-center text-pink-600">
+                    <Car className="h-4 w-4" />
+                  </span>
+                </div>
+                <p className="text-3xl font-bold text-slate-900 mt-3 tabular-nums tracking-tight">
                   {metrics.activeTrips}
                 </p>
                 <p className="text-xs text-slate-500 mt-1">3 Gurugram · 3 Bengaluru</p>
               </div>
-              <div className="p-5">
-                <p className="text-xs font-medium text-slate-500">Escort Compliance</p>
-                <p className="text-2xl font-bold text-emerald-700 mt-1 tabular-nums">
+
+              <div className="group bg-white/90 backdrop-blur-sm border border-pink-100/90 hover:border-emerald-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_26px_-14px_rgba(236,72,153,0.18)] hover:shadow-[0_14px_30px_-14px_rgba(16,185,129,0.22)] transition-all duration-200">
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-medium text-slate-500">Escort Compliance</p>
+                  <span className="h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-50 to-teal-100 border border-emerald-200/60 flex items-center justify-center text-emerald-600">
+                    <ShieldCheck className="h-4 w-4" />
+                  </span>
+                </div>
+                <p className="text-3xl font-bold text-emerald-700 mt-3 tabular-nums tracking-tight">
                   100%
                 </p>
                 <p className="text-xs text-slate-500 mt-1">Verified security guards onboard</p>
               </div>
-              <div className="p-5">
-                <p className="text-xs font-medium text-slate-500">Safe Arrivals Confirmed</p>
-                <p className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">
+
+              <div className="group bg-white/90 backdrop-blur-sm border border-pink-100/90 hover:border-pink-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_26px_-14px_rgba(236,72,153,0.18)] hover:shadow-[0_14px_30px_-14px_rgba(236,72,153,0.28)] transition-all duration-200">
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-medium text-slate-500">Safe Arrivals Confirmed</p>
+                  <span className="h-8 w-8 rounded-lg bg-gradient-to-br from-fuchsia-50 to-pink-100 border border-pink-200/60 flex items-center justify-center text-fuchsia-600">
+                    <CheckCircle2 className="h-4 w-4" />
+                  </span>
+                </div>
+                <p className="text-3xl font-bold text-slate-900 mt-3 tabular-nums tracking-tight">
                   {metrics.confirmed}
                 </p>
                 <p className="text-xs text-slate-500 mt-1">
@@ -782,10 +822,28 @@ export default function App() {
                     : 'Doorstep handshake verified'}
                 </p>
               </div>
-              <div className="p-5">
-                <p className="text-xs font-medium text-slate-500">Active Escalations</p>
+
+              <div
+                className={`group backdrop-blur-sm border rounded-2xl p-5 transition-all duration-200 ${
+                  metrics.escalated > 0
+                    ? 'bg-red-50/90 border-red-200 shadow-[0_10px_28px_-12px_rgba(220,38,38,0.3)]'
+                    : 'bg-white/90 border-pink-100/90 hover:border-pink-200 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_26px_-14px_rgba(236,72,153,0.18)]'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-medium text-slate-500">Active Escalations</p>
+                  <span
+                    className={`h-8 w-8 rounded-lg border flex items-center justify-center ${
+                      metrics.escalated > 0
+                        ? 'bg-red-100 border-red-200 text-red-700'
+                        : 'bg-gradient-to-br from-rose-50 to-pink-100 border-pink-200/60 text-rose-500'
+                    }`}
+                  >
+                    <ShieldAlert className="h-4 w-4" />
+                  </span>
+                </div>
                 <p
-                  className={`text-2xl font-bold mt-1 tabular-nums ${
+                  className={`text-3xl font-bold mt-3 tabular-nums tracking-tight ${
                     metrics.escalated > 0 ? 'text-red-700' : 'text-slate-900'
                   }`}
                 >
@@ -799,21 +857,21 @@ export default function App() {
               </div>
             </section>
 
-            {/* Filter & Search Toolbar */}
-            <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-              <div className="p-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            {/* Filter & Roster Table Card */}
+            <div className="bg-white/95 backdrop-blur-sm border border-pink-100 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.04),0_14px_34px_-16px_rgba(236,72,153,0.2)] overflow-hidden">
+              <div className="p-4 md:px-5 border-b border-pink-100/80 bg-gradient-to-r from-white via-pink-50/35 to-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-3">
                   {/* Hub Segmented Filter */}
-                  <div className="inline-flex items-center p-1 bg-slate-100 rounded-md">
+                  <div className="inline-flex items-center p-1 bg-pink-50/90 border border-pink-100 rounded-xl">
                     {['All', 'Gurugram', 'Bengaluru'].map((hub) => (
                       <button
                         key={hub}
                         type="button"
                         onClick={() => setHubFilter(hub)}
-                        className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                           hubFilter === hub
-                            ? 'bg-white text-slate-900 shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
+                            ? 'bg-white text-pink-700 shadow-[0_1px_4px_rgba(219,39,119,0.14)] border border-pink-100'
+                            : 'text-slate-600 hover:text-pink-700'
                         }`}
                       >
                         {hub === 'All' ? 'All Hubs' : hub}
@@ -826,7 +884,7 @@ export default function App() {
                     aria-label="Filter by trip status"
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="h-8.5 px-3 text-xs font-medium bg-white border border-slate-200 rounded-md text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                    className="h-9 px-3 text-xs font-medium bg-white border border-pink-200/80 rounded-xl text-slate-700 shadow-xs hover:border-pink-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 cursor-pointer"
                   >
                     <option value="All">All Statuses</option>
                     <option value="Scheduled">Scheduled</option>
@@ -838,14 +896,14 @@ export default function App() {
                 </div>
 
                 {/* Search Input */}
-                <div className="relative w-full lg:w-72">
-                  <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <div className="relative w-full lg:w-76">
+                  <Search className="h-4 w-4 text-pink-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search rider, ID, cab, or route"
-                    className="w-full h-9 pl-9 pr-3 text-xs bg-slate-50 border border-slate-200 rounded-md text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                    className="w-full h-9.5 pl-10 pr-3.5 text-xs bg-pink-50/40 border border-pink-200/70 rounded-xl text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-pink-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 transition-colors"
                   />
                 </div>
               </div>
@@ -854,20 +912,20 @@ export default function App() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-semibold text-slate-500">
-                      <th className="py-3 px-4 whitespace-nowrap">Employee</th>
+                    <tr className="border-b border-pink-100 bg-pink-50/30 text-[11px] font-semibold text-slate-500 tracking-wide">
+                      <th className="py-3 px-5 whitespace-nowrap">Employee</th>
                       <th className="py-3 px-4 whitespace-nowrap">Hub &amp; Route</th>
                       <th className="py-3 px-4 whitespace-nowrap">Cab &amp; Escort Guard</th>
                       <th className="py-3 px-4 whitespace-nowrap text-right">ETA / Distance</th>
                       <th className="py-3 px-4 whitespace-nowrap">Status</th>
-                      <th className="py-3 px-4 whitespace-nowrap text-right">Action</th>
+                      <th className="py-3 px-5 whitespace-nowrap text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200 text-sm">
+                  <tbody className="divide-y divide-pink-100/70 text-sm">
                     {filteredRiders.length === 0 ? (
                       <tr>
                         <td colSpan={6} className="py-12 px-4 text-center">
-                          <p className="text-sm font-medium text-slate-900">
+                          <p className="text-sm font-semibold text-slate-900">
                             No matching riders found
                           </p>
                           <p className="text-xs text-slate-500 mt-1">
@@ -883,18 +941,18 @@ export default function App() {
                         return (
                           <tr
                             key={rider.id}
-                            className={`transition-colors ${
+                            className={`group transition-colors duration-150 ${
                               isEscalated
-                                ? 'bg-red-50/60 hover:bg-red-50'
+                                ? 'bg-red-50/70 hover:bg-red-50'
                                 : isAwaiting
-                                  ? 'bg-amber-50/50 hover:bg-amber-50'
-                                  : 'hover:bg-slate-50/80'
+                                  ? 'bg-amber-50/60 hover:bg-amber-50'
+                                  : 'hover:bg-pink-50/45'
                             }`}
                           >
-                            <td className="py-3.5 px-4">
-                              <div className="flex items-center gap-3">
+                            <td className="py-3.5 px-5">
+                              <div className="flex items-center gap-3.5">
                                 <span
-                                  className={`h-8 w-8 rounded-full text-xs font-semibold inline-flex items-center justify-center shrink-0 ${rider.avatarTone}`}
+                                  className={`h-9 w-9 rounded-full text-xs font-bold inline-flex items-center justify-center shrink-0 shadow-sm ring-2 ring-white ${rider.avatarTone}`}
                                 >
                                   {rider.initials}
                                 </span>
@@ -902,9 +960,10 @@ export default function App() {
                                   <button
                                     type="button"
                                     onClick={() => setDetailRiderId(rider.id)}
-                                    className="font-semibold text-slate-900 hover:underline text-left truncate block cursor-pointer"
+                                    className="font-semibold text-slate-900 hover:text-pink-700 text-left truncate inline-flex items-center gap-1 cursor-pointer transition-colors"
                                   >
                                     {rider.name}
+                                    <ChevronRight className="h-3.5 w-3.5 text-pink-300 opacity-0 group-hover:opacity-100 transition-opacity" />
                                   </button>
                                   <p className="text-xs text-slate-500 tabular-nums">
                                     {rider.empId} · {rider.department}
@@ -921,7 +980,7 @@ export default function App() {
                               </p>
                             </td>
                             <td className="py-3.5 px-4">
-                              <p className="font-mono text-xs font-medium text-slate-900 tabular-nums whitespace-nowrap">
+                              <p className="font-mono text-xs font-semibold text-slate-800 tabular-nums whitespace-nowrap">
                                 {rider.cabNumber}
                               </p>
                               <p className="text-xs text-slate-500 whitespace-nowrap">
@@ -929,15 +988,19 @@ export default function App() {
                               </p>
                             </td>
                             <td className="py-3.5 px-4 text-right tabular-nums whitespace-nowrap">
-                              <p className="font-medium text-slate-900">{rider.etaTime}</p>
+                              <p className="font-semibold text-slate-900">{rider.etaTime}</p>
                               <p className="text-xs text-slate-500">
                                 {rider.distanceKm.toFixed(1)} km
                               </p>
                             </td>
                             <td className="py-3.5 px-4 whitespace-nowrap">
-                              <div className="inline-flex items-center gap-1.5 text-xs font-semibold">
+                              <span
+                                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold shadow-[0_1px_2px_rgba(15,23,42,0.03)] ${getStatusPillClasses(
+                                  rider.status
+                                )}`}
+                              >
                                 {renderStatusIcon(rider.status)}
-                                <span className={statusTextColor(rider.status)}>
+                                <span>
                                   {rider.status}
                                   {isAwaiting && activeDropRiderId === rider.id && (
                                     <span className="ml-1 font-mono tabular-nums">
@@ -945,14 +1008,14 @@ export default function App() {
                                     </span>
                                   )}
                                 </span>
-                              </div>
+                              </span>
                               {isSafe && rider.confirmedAt && (
-                                <p className="text-[11px] text-slate-500 tabular-nums mt-0.5 pl-5.5">
+                                <p className="text-[11px] text-slate-500 tabular-nums mt-1 pl-1">
                                   {rider.confirmedAt}
                                 </p>
                               )}
                             </td>
-                            <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                            <td className="py-3.5 px-5 text-right whitespace-nowrap">
                               {isAwaiting ? (
                                 <button
                                   type="button"
@@ -960,7 +1023,7 @@ export default function App() {
                                     setSelectedRiderId(rider.id);
                                     setActiveView('rider');
                                   }}
-                                  className="px-3.5 py-2 text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                                  className="px-3.5 py-2 text-xs font-semibold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-lg shadow-sm transition-all whitespace-nowrap shrink-0 cursor-pointer"
                                 >
                                   View Timer
                                 </button>
@@ -971,7 +1034,7 @@ export default function App() {
                                     setSelectedRiderId(rider.id);
                                     setActiveView('command');
                                   }}
-                                  className="px-3.5 py-2 text-xs font-semibold bg-red-700 hover:bg-red-800 text-white rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                                  className="px-3.5 py-2 text-xs font-semibold bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white rounded-lg shadow-sm transition-all whitespace-nowrap shrink-0 cursor-pointer"
                                 >
                                   View Alert
                                 </button>
@@ -979,7 +1042,7 @@ export default function App() {
                                 <button
                                   type="button"
                                   onClick={() => handleSimulateDropoff(rider.id)}
-                                  className="px-3.5 py-2 text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-900 hover:text-white hover:border-slate-900 text-slate-900 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                                  className="px-3.5 py-2 text-xs font-semibold border border-pink-200 bg-white hover:bg-gradient-to-r hover:from-pink-500 hover:to-rose-500 hover:text-white hover:border-transparent text-pink-700 rounded-lg shadow-[0_1px_2px_rgba(236,72,153,0.08)] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                                 >
                                   Simulate Drop-off
                                 </button>
@@ -994,46 +1057,53 @@ export default function App() {
               </div>
             </div>
 
-            {/* Selected Manifest Detail Strip */}
+            {/* Selected Manifest Detail Card */}
             {detailRider && (
               <section
                 aria-label="Trip Manifest Details"
-                className="bg-white border border-slate-200 rounded-lg p-6"
+                className="bg-white/95 backdrop-blur-sm border border-pink-200/80 rounded-2xl p-6 shadow-[0_12px_32px_-16px_rgba(236,72,153,0.28)]"
               >
-                <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
-                  <div>
-                    <h2 className="text-base font-bold text-slate-900">
-                      Trip Manifest · {detailRider.name} ({detailRider.empId})
-                    </h2>
-                    <p className="text-xs text-slate-500 mt-1">
-                      {detailRider.role} · {detailRider.office} → {detailRider.dropAddress}
-                    </p>
+                <div className="flex items-start justify-between gap-4 pb-4 border-b border-pink-100">
+                  <div className="flex items-start gap-3.5">
+                    <span
+                      className={`h-10 w-10 rounded-full text-xs font-bold inline-flex items-center justify-center shrink-0 ring-2 ring-pink-100 ${detailRider.avatarTone}`}
+                    >
+                      {detailRider.initials}
+                    </span>
+                    <div>
+                      <h2 className="text-base font-bold text-slate-900">
+                        Trip Manifest · {detailRider.name} ({detailRider.empId})
+                      </h2>
+                      <p className="text-xs text-slate-500 mt-1">
+                        {detailRider.role} · {detailRider.office} → {detailRider.dropAddress}
+                      </p>
+                    </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => setDetailRiderId(null)}
-                    className="p-1.5 text-slate-500 hover:text-slate-900 rounded-md hover:bg-slate-100 cursor-pointer"
+                    className="p-2 text-slate-400 hover:text-pink-700 rounded-lg hover:bg-pink-50 transition-colors cursor-pointer"
                     aria-label="Close manifest details"
                   >
                     <X className="h-4 w-4" />
                   </button>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6 pt-5 text-sm">
-                  <div>
+                  <div className="p-3.5 rounded-xl bg-pink-50/35 border border-pink-100/70">
                     <p className="text-xs font-medium text-slate-500">Assigned Driver</p>
                     <p className="font-semibold text-slate-900 mt-1">{detailRider.driverName}</p>
                     <p className="text-xs text-slate-500 font-mono tabular-nums mt-0.5">
                       {detailRider.vehicleModel} · {detailRider.driverPhone}
                     </p>
                   </div>
-                  <div>
+                  <div className="p-3.5 rounded-xl bg-pink-50/35 border border-pink-100/70">
                     <p className="text-xs font-medium text-slate-500">Mandatory Escort Guard</p>
                     <p className="font-semibold text-slate-900 mt-1">{detailRider.escortName}</p>
                     <p className="text-xs text-slate-500 font-mono tabular-nums mt-0.5">
                       {detailRider.escortId} · Verified before departure
                     </p>
                   </div>
-                  <div>
+                  <div className="p-3.5 rounded-xl bg-pink-50/35 border border-pink-100/70">
                     <p className="text-xs font-medium text-slate-500">Emergency Contact</p>
                     <p className="font-semibold text-slate-900 mt-1">
                       {detailRider.emergencyContactName} ({detailRider.emergencyContactRelation})
@@ -1042,7 +1112,7 @@ export default function App() {
                       {detailRider.emergencyContactPhone}
                     </p>
                   </div>
-                  <div>
+                  <div className="p-3.5 rounded-xl bg-pink-50/35 border border-pink-100/70">
                     <p className="text-xs font-medium text-slate-500">Geofence &amp; QRT Unit</p>
                     <p className="font-semibold text-slate-900 mt-1">{detailRider.qrtUnit}</p>
                     <p className="text-xs text-slate-500 font-mono tabular-nums mt-0.5">
@@ -1057,10 +1127,14 @@ export default function App() {
 
         {/* VIEW 2: FEMALE RIDER MOBILE APP */}
         {activeView === 'rider' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Contextual Control Panel */}
             <div className="lg:col-span-6 space-y-6">
               <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-pink-100 via-rose-100 to-fuchsia-100 border border-pink-200/80 text-[11px] font-semibold text-pink-800 mb-3 shadow-xs">
+                  <ShieldCheck className="h-3 w-3 text-pink-600" />
+                  Doorstep Handshake Experience
+                </div>
                 <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900">
                   Female Rider Mobile App
                 </h1>
@@ -1069,16 +1143,16 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Active Rider Selector */}
-              <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
+              {/* Active Rider Selector Card */}
+              <div className="bg-white/95 backdrop-blur-sm border border-pink-100 rounded-2xl p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_14px_34px_-16px_rgba(236,72,153,0.22)] space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor="rider-select"
-                    className="text-xs font-semibold text-slate-700"
+                    className="text-xs font-bold text-slate-700"
                   >
                     Active Demo Rider
                   </label>
-                  <span className="text-xs text-slate-500 tabular-nums">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pink-50 border border-pink-200/70 text-[11px] font-mono font-medium text-pink-700 tabular-nums">
                     {selectedRider.hub} · {selectedRider.cabNumber}
                   </span>
                 </div>
@@ -1090,7 +1164,7 @@ export default function App() {
                     setSelectedRiderId(e.target.value);
                     if (next) setMapHub(next.hub);
                   }}
-                  className="w-full h-10 px-3 text-sm font-medium bg-slate-50 border border-slate-200 rounded-md text-slate-900 focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                  className="w-full h-11 px-3.5 text-sm font-medium bg-pink-50/40 border border-pink-200/80 rounded-xl text-slate-900 focus:bg-white focus:border-pink-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 cursor-pointer"
                 >
                   {riders.map((r) => (
                     <option key={r.id} value={r.id}>
@@ -1104,7 +1178,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleSimulateDropoff(selectedRider.id)}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-600 hover:to-rose-600 rounded-xl shadow-[0_8px_20px_-8px_rgba(219,39,119,0.6)] transition-all cursor-pointer"
                     >
                       <Car className="h-4 w-4" />
                       Simulate Drop-off
@@ -1117,7 +1191,7 @@ export default function App() {
                         type="button"
                         onClick={handleFastForward}
                         disabled={countdown <= 3}
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 disabled:opacity-50 rounded-md transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
                       >
                         <FastForward className="h-4 w-4" />
                         Skip to 3s Left
@@ -1125,7 +1199,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => handleConfirmSafeArrival(selectedRider.id)}
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white rounded-md transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl shadow-[0_8px_20px_-8px_rgba(5,150,105,0.55)] transition-all cursor-pointer"
                       >
                         <ShieldCheck className="h-4 w-4" />
                         Confirm Safe Arrival
@@ -1137,7 +1211,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setActiveView('command')}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold bg-red-700 hover:bg-red-800 text-white rounded-md transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white rounded-xl shadow-sm transition-all cursor-pointer"
                     >
                       <Radio className="h-4 w-4" />
                       Inspect Escalation
@@ -1147,7 +1221,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleResetDemo}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 rounded-md transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold border border-pink-200 bg-white hover:bg-pink-50 text-slate-700 hover:text-pink-700 rounded-xl transition-colors cursor-pointer"
                   >
                     <RotateCcw className="h-4 w-4" />
                     Reset Demo
@@ -1155,48 +1229,51 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Three-Step Escalation Specification */}
-              <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-200">
-                <div className="px-5 py-3.5">
+              {/* Three-Step Escalation Policy Card */}
+              <div className="bg-white/95 backdrop-blur-sm border border-pink-100 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.04),0_14px_34px_-16px_rgba(236,72,153,0.18)] divide-y divide-pink-100/70 overflow-hidden">
+                <div className="px-6 py-4 bg-gradient-to-r from-pink-50/50 via-white to-rose-50/40 flex items-center justify-between">
                   <h2 className="text-sm font-bold text-slate-900">
                     Automatic Escalation Policy
                   </h2>
+                  <span className="text-[11px] font-semibold text-pink-700">
+                    Zero-manual trigger
+                  </span>
                 </div>
-                <div className="px-5 py-3.5 flex items-start gap-3.5">
-                  <span className="font-mono text-xs font-semibold text-slate-500 pt-0.5 tabular-nums">
+                <div className="px-6 py-4 flex items-start gap-4 hover:bg-pink-50/30 transition-colors">
+                  <span className="h-7 w-7 rounded-lg bg-gradient-to-br from-pink-500 to-rose-500 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 shadow-xs tabular-nums">
                     01
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-slate-900">
                       Automated IVR Call (T+0s after expiry)
                     </p>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
                       System dials {selectedRider.riderPhoneMasked} asking rider to press 1 to confirm safety.
                     </p>
                   </div>
                 </div>
-                <div className="px-5 py-3.5 flex items-start gap-3.5">
-                  <span className="font-mono text-xs font-semibold text-slate-500 pt-0.5 tabular-nums">
+                <div className="px-6 py-4 flex items-start gap-4 hover:bg-pink-50/30 transition-colors">
+                  <span className="h-7 w-7 rounded-lg bg-gradient-to-br from-rose-500 to-fuchsia-500 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 shadow-xs tabular-nums">
                     02
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-slate-900">
                       Emergency Contact Alert (T+3s)
                     </p>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
                       Sends SMS and live cab GPS pin to {selectedRider.emergencyContactName} ({selectedRider.emergencyContactRelation}).
                     </p>
                   </div>
                 </div>
-                <div className="px-5 py-3.5 flex items-start gap-3.5">
-                  <span className="font-mono text-xs font-semibold text-slate-500 pt-0.5 tabular-nums">
+                <div className="px-6 py-4 flex items-start gap-4 hover:bg-pink-50/30 transition-colors">
+                  <span className="h-7 w-7 rounded-lg bg-gradient-to-br from-slate-800 to-slate-950 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 shadow-xs tabular-nums">
                     03
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-slate-900">
                       24x7 Security Dispatch (T+6s)
                     </p>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
                       Dispatches nearest Quick Response Team ({selectedRider.qrtUnit} · {selectedRider.qrtDistanceKm} km away) and locks cab telemetry.
                     </p>
                   </div>
@@ -1204,325 +1281,411 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Column: Realistic Mobile Device Preview */}
-            <div className="lg:col-span-6 flex justify-center">
-              <div className="w-full max-w-[390px] bg-slate-950 rounded-[40px] p-3 shadow-xl border border-slate-800">
-                <div className="bg-white rounded-[30px] overflow-hidden flex flex-col min-h-[680px]">
-                  {/* Mobile Status Bar */}
-                  <div className="px-6 pt-3.5 pb-2 flex items-center justify-between text-[11px] font-semibold text-slate-700 tabular-nums">
-                    <span>02:18</span>
-                    <div className="w-20 h-4 bg-slate-950 rounded-full" aria-hidden="true" />
-                    <span>5G · 88%</span>
-                  </div>
+            {/* Right Column: Realistic Smartphone Frame with Glassmorphism */}
+            <div className="lg:col-span-6 flex justify-center relative py-2">
+              {/* Ambient Blush Halo behind Smartphone */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 m-auto h-[560px] w-[380px] rounded-full bg-gradient-to-tr from-pink-300/45 via-rose-200/40 to-fuchsia-200/35 blur-3xl -z-10"
+              />
 
-                  {/* Mobile App Header */}
-                  <div className="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
-                    <div>
-                      <p className="text-xs font-medium text-slate-500">Doorstep Handshake</p>
-                      <p className="text-sm font-bold text-slate-900">{selectedRider.name}</p>
+              <div className="relative w-full max-w-[392px]">
+                {/* Hardware Side Buttons */}
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -left-[3px] top-28 h-8 w-[3px] rounded-l bg-slate-700"
+                />
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -left-[3px] top-42 h-14 w-[3px] rounded-l bg-slate-700"
+                />
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -left-[3px] top-60 h-14 w-[3px] rounded-l bg-slate-700"
+                />
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -right-[3px] top-44 h-20 w-[3px] rounded-r bg-slate-700"
+                />
+
+                {/* Outer Titanium-Slate Bezel */}
+                <div className="rounded-[48px] bg-gradient-to-b from-slate-700 via-slate-900 to-slate-950 p-[11px] shadow-[0_32px_70px_-20px_rgba(15,23,42,0.5),0_16px_44px_-18px_rgba(236,72,153,0.45)] ring-1 ring-white/25">
+                  {/* Inner Glassmorphic Screen */}
+                  <div className="relative rounded-[38px] overflow-hidden flex flex-col min-h-[700px] bg-gradient-to-b from-[#FFF5F9] via-[#FFF9FC] to-[#FCEAF2]">
+                    {/* Ambient Glass Orbs inside Phone Display */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-12 -right-12 h-52 w-52 rounded-full bg-pink-300/40 blur-2xl"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-1/3 -left-16 h-56 w-56 rounded-full bg-fuchsia-200/35 blur-2xl"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -bottom-12 right-0 h-56 w-56 rounded-full bg-rose-300/35 blur-2xl"
+                    />
+
+                    {/* Mobile Status Bar + Dynamic Island */}
+                    <div className="relative z-10 px-6 pt-3.5 pb-2.5 flex items-center justify-between text-[11px] font-semibold text-slate-800 tabular-nums">
+                      <span>02:18</span>
+                      <div
+                        className="w-24 h-6 bg-slate-950 rounded-full flex items-center justify-end pr-2.5 shadow-inner"
+                        aria-hidden="true"
+                      >
+                        <span className="h-2.5 w-2.5 rounded-full bg-slate-800 ring-1 ring-slate-700" />
+                      </div>
+                      <span>5G · 88%</span>
                     </div>
-                    <span className="text-[11px] font-mono font-medium text-slate-600 tabular-nums">
-                      {selectedRider.cabNumber}
-                    </span>
-                  </div>
 
-                  {/* Mobile App Dynamic Body */}
-                  <div className="flex-1 px-5 py-6 flex flex-col justify-between">
-                    {/* STATE: AWAITING CONFIRMATION (15-second Countdown) */}
-                    {selectedRider.status === 'Awaiting Confirmation' &&
-                    activeDropRiderId === selectedRider.id ? (
-                      <>
-                        <div className="text-center space-y-2">
-                          <p
-                            className={`text-xs font-semibold ${
-                              countdown <= 4
-                                ? 'text-red-700'
-                                : countdown <= 8
-                                  ? 'text-amber-700'
-                                  : 'text-slate-600'
-                            }`}
-                          >
-                            Geofence matched · {selectedRider.geofenceMeters}m from drop gate
+                    {/* Glassmorphic Mobile App Header */}
+                    <div className="relative z-10 mx-4 mt-1 px-4 py-3 rounded-2xl bg-white/65 backdrop-blur-xl border border-white/80 shadow-[0_4px_20px_-10px_rgba(219,39,119,0.2)] flex items-center justify-between">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          className={`h-8 w-8 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 shadow-xs ring-2 ring-white ${selectedRider.avatarTone}`}
+                        >
+                          {selectedRider.initials}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-semibold text-pink-700 tracking-wide">
+                            Doorstep Handshake
                           </p>
-                          <h2 className="text-xl font-bold text-slate-900">
-                            Confirm You Are Safely Inside
-                          </h2>
-                          <p className="text-xs text-slate-500 leading-relaxed max-w-[270px] mx-auto">
-                            {selectedRider.dropAddress}
+                          <p className="text-sm font-bold text-slate-900 truncate">
+                            {selectedRider.name}
                           </p>
                         </div>
+                      </div>
+                      <span className="text-[11px] font-mono font-semibold text-slate-700 bg-white/75 border border-pink-100 px-2 py-1 rounded-lg tabular-nums shrink-0">
+                        {selectedRider.cabNumber.slice(-4)}
+                      </span>
+                    </div>
 
-                        {/* Circular 15-second Countdown Ring */}
-                        <div className="flex items-center justify-center my-4">
-                          <div className="relative h-48 w-48 flex items-center justify-center">
-                            <svg
-                              className="h-48 w-48 -rotate-90"
-                              viewBox="0 0 180 180"
-                              aria-hidden="true"
+                    {/* Mobile App Dynamic Body */}
+                    <div className="relative z-10 flex-1 px-5 py-6 flex flex-col justify-between">
+                      {/* STATE: AWAITING CONFIRMATION (15-second Countdown) */}
+                      {selectedRider.status === 'Awaiting Confirmation' &&
+                      activeDropRiderId === selectedRider.id ? (
+                        <>
+                          <div className="text-center space-y-2">
+                            <span
+                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-semibold backdrop-blur-md ${
+                                countdown <= 4
+                                  ? 'bg-red-100/80 border-red-200 text-red-700'
+                                  : countdown <= 8
+                                    ? 'bg-amber-100/80 border-amber-200 text-amber-800'
+                                    : 'bg-white/75 border-pink-200/80 text-pink-700'
+                              }`}
                             >
-                              <circle
-                                cx="90"
-                                cy="90"
-                                r={ringRadius}
-                                fill="none"
-                                stroke="#E2E8F0"
-                                strokeWidth="10"
-                              />
-                              <circle
-                                cx="90"
-                                cy="90"
-                                r={ringRadius}
-                                fill="none"
-                                stroke={countdownStroke}
-                                strokeWidth="10"
-                                strokeLinecap="round"
-                                strokeDasharray={ringCircumference}
-                                strokeDashoffset={ringDashOffset}
-                                className="transition-[stroke-dashoffset,stroke] duration-500 ease-linear"
-                              />
-                            </svg>
-                            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                              <span
-                                className={`font-mono text-5xl font-bold tabular-nums leading-none ${
-                                  countdown <= 4
-                                    ? 'text-red-700'
-                                    : countdown <= 8
-                                      ? 'text-amber-700'
-                                      : 'text-slate-900'
-                                }`}
+                              <MapPin className="h-3 w-3" />
+                              Geofence matched · {selectedRider.geofenceMeters}m away
+                            </span>
+                            <h2 className="text-xl font-bold text-slate-900 tracking-tight pt-1">
+                              Confirm You Are Safely Inside
+                            </h2>
+                            <p className="text-xs text-slate-600 leading-relaxed max-w-[265px] mx-auto">
+                              {selectedRider.dropAddress}
+                            </p>
+                          </div>
+
+                          {/* Circular 15-second Glass Countdown Ring */}
+                          <div className="flex items-center justify-center my-3">
+                            <div className="relative h-52 w-52 rounded-full bg-white/55 backdrop-blur-xl border border-white/90 shadow-[0_16px_40px_-14px_rgba(236,72,153,0.38),inset_0_2px_6px_rgba(255,255,255,0.9)] flex items-center justify-center">
+                              <svg
+                                className="h-48 w-48 -rotate-90"
+                                viewBox="0 0 180 180"
+                                aria-hidden="true"
                               >
-                                {countdown}
-                              </span>
-                              <span className="text-[11px] font-medium text-slate-500 mt-1.5">
-                                seconds remaining
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Cab waiting info */}
-                        <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 text-xs text-slate-600 space-y-1">
-                          <div className="flex items-center justify-between">
-                            <span className="font-medium text-slate-900">Cab &amp; Escort Waiting</span>
-                            <span className="font-mono text-slate-500 tabular-nums">{selectedRider.escortId}</span>
-                          </div>
-                          <p>
-                            {selectedRider.driverName} · Escort: {selectedRider.escortName}
-                          </p>
-                        </div>
-
-                        {/* Mobile Primary CTAs */}
-                        <div className="space-y-2.5 pt-4">
-                          <button
-                            type="button"
-                            onClick={() => handleConfirmSafeArrival(selectedRider.id)}
-                            className="w-full py-3.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
-                          >
-                            <ShieldCheck className="h-5 w-5" />
-                            Confirm Safe Arrival
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => triggerEscalation(selectedRider.id, 'sos')}
-                            className="w-full py-2.5 px-4 text-xs font-semibold text-red-700 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
-                          >
-                            I need help — trigger immediate SOS
-                          </button>
-                        </div>
-                      </>
-                    ) : selectedRider.status === 'Escalation Active' ? (
-                      /* STATE: ESCALATION ACTIVE */
-                      <>
-                        <div className="text-center space-y-2">
-                          <div className="h-14 w-14 rounded-full bg-red-100 text-red-700 mx-auto flex items-center justify-center">
-                            <Siren className="h-7 w-7" />
-                          </div>
-                          <h2 className="text-xl font-bold text-red-800">
-                            Safety Escalation Triggered
-                          </h2>
-                          <p className="text-xs text-slate-600 leading-relaxed">
-                            No confirmation was received within 15 seconds. Automated response is running.
-                          </p>
-                        </div>
-
-                        <div className="space-y-3 my-4">
-                          {[
-                            {
-                              step: 1,
-                              title: 'Automated IVR Call',
-                              detail: `Dialing ${selectedRider.riderPhoneMasked}`,
-                              time: escalationTimes.step1,
-                            },
-                            {
-                              step: 2,
-                              title: 'Emergency Contact Alert',
-                              detail: `${selectedRider.emergencyContactName} (${selectedRider.emergencyContactRelation})`,
-                              time: escalationTimes.step2,
-                            },
-                            {
-                              step: 3,
-                              title: 'Security Dispatch',
-                              detail: `${selectedRider.qrtUnit} · ${selectedRider.qrtDistanceKm} km away`,
-                              time: escalationTimes.step3,
-                            },
-                          ].map((item) => {
-                            const done = escalationStage >= item.step;
-                            return (
-                              <div
-                                key={item.step}
-                                className={`p-3.5 rounded-lg border flex items-start justify-between gap-3 ${
-                                  done
-                                    ? 'bg-red-50 border-red-200'
-                                    : 'bg-slate-50 border-slate-200 opacity-60'
-                                }`}
-                              >
-                                <div className="min-w-0">
-                                  <p className="text-xs font-bold text-slate-900">
-                                    {item.step}. {item.title}
-                                  </p>
-                                  <p className="text-[11px] text-slate-600 mt-0.5 truncate">
-                                    {item.detail}
-                                  </p>
-                                </div>
+                                <defs>
+                                  <linearGradient id="ring-rose" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stopColor="#EC4899" />
+                                    <stop offset="100%" stopColor="#F43F5E" />
+                                  </linearGradient>
+                                  <linearGradient id="ring-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stopColor="#F59E0B" />
+                                    <stop offset="100%" stopColor="#EA580C" />
+                                  </linearGradient>
+                                  <linearGradient id="ring-danger" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stopColor="#DC2626" />
+                                    <stop offset="100%" stopColor="#BE123C" />
+                                  </linearGradient>
+                                </defs>
+                                <circle
+                                  cx="90"
+                                  cy="90"
+                                  r={ringRadius}
+                                  fill="none"
+                                  stroke="rgba(244,114,182,0.18)"
+                                  strokeWidth="11"
+                                />
+                                <circle
+                                  cx="90"
+                                  cy="90"
+                                  r={ringRadius}
+                                  fill="none"
+                                  stroke={countdownStroke}
+                                  strokeWidth="11"
+                                  strokeLinecap="round"
+                                  strokeDasharray={ringCircumference}
+                                  strokeDashoffset={ringDashOffset}
+                                  className="transition-[stroke-dashoffset,stroke] duration-500 ease-linear"
+                                />
+                              </svg>
+                              <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                                 <span
-                                  className={`text-[11px] font-mono font-semibold whitespace-nowrap tabular-nums ${
-                                    done ? 'text-red-700' : 'text-slate-400'
+                                  className={`font-mono text-5xl font-bold tabular-nums leading-none ${
+                                    countdown <= 4
+                                      ? 'text-red-700'
+                                      : countdown <= 8
+                                        ? 'text-amber-700'
+                                        : 'text-slate-900'
                                   }`}
                                 >
-                                  {done ? item.time ?? 'Active' : 'Queued'}
+                                  {countdown}
+                                </span>
+                                <span className="text-[11px] font-medium text-slate-500 mt-1.5">
+                                  seconds left
                                 </span>
                               </div>
-                            );
-                          })}
-                        </div>
-
-                        <div className="space-y-2.5">
-                          <button
-                            type="button"
-                            onClick={handleResolveEscalation}
-                            className="w-full py-3.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                          >
-                            <CheckCircle2 className="h-5 w-5" />
-                            I Am Safe — Cancel Alert
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setActiveView('command')}
-                            className="w-full py-2.5 px-4 text-xs font-semibold text-slate-700 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
-                          >
-                            View in 24x7 Command Center
-                          </button>
-                        </div>
-                      </>
-                    ) : selectedRider.status === 'Safe Arrival Confirmed' ? (
-                      /* STATE: SAFE ARRIVAL CONFIRMED */
-                      <>
-                        <div className="flex-1 flex flex-col items-center justify-center text-center space-y-3 py-8">
-                          <div className="h-16 w-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                            <ShieldCheck className="h-9 w-9" />
-                          </div>
-                          <h2 className="text-xl font-bold text-slate-900">
-                            Safe Arrival Confirmed
-                          </h2>
-                          <p className="text-xs text-slate-600 max-w-[260px] leading-relaxed">
-                            Doorstep Handshake completed at{' '}
-                            <span className="font-mono font-semibold text-slate-900 tabular-nums">
-                              {selectedRider.confirmedAt ?? '02:18:10 IST'}
-                            </span>
-                            . Your cab and security escort have been released.
-                          </p>
-                          <div className="w-full mt-4 bg-slate-50 border border-slate-200 rounded-lg p-3.5 text-left text-xs space-y-1.5">
-                            <div className="flex justify-between">
-                              <span className="text-slate-500">Drop Location</span>
-                              <span className="font-medium text-slate-900">{selectedRider.dropArea}</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-slate-500">Cab Released</span>
-                              <span className="font-mono text-slate-900 tabular-nums">{selectedRider.cabNumber}</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-slate-500">Escort</span>
-                              <span className="text-slate-900">{selectedRider.escortName}</span>
-                            </div>
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleSimulateDropoff(selectedRider.id)}
-                          className="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer"
-                        >
-                          Replay Drop-off Timer
-                        </button>
-                      </>
-                    ) : (
-                      /* STATE: EN ROUTE / SCHEDULED */
-                      <>
-                        <div className="space-y-5">
-                          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-                            <div className="flex items-center justify-between text-xs">
-                              <span className="font-semibold text-slate-900">
-                                {selectedRider.status}
-                              </span>
-                              <span className="font-mono text-slate-500 tabular-nums">
-                                ETA {selectedRider.etaTime}
-                              </span>
-                            </div>
-                            <div className="h-2 bg-slate-200 rounded-full overflow-hidden">
-                              <div
-                                className={`h-full bg-slate-900 rounded-full ${
-                                  selectedRider.status === 'En Route' ? 'w-3/4' : 'w-1/4'
-                                }`}
-                              />
-                            </div>
-                            <div className="flex items-center justify-between text-[11px] text-slate-500">
-                              <span className="truncate max-w-[130px]">{selectedRider.office.split(',')[0]}</span>
-                              <span className="font-medium text-slate-900">{selectedRider.dropArea}</span>
                             </div>
                           </div>
 
-                          <div className="space-y-3 text-xs">
-                            <div className="flex items-center justify-between py-2.5 border-b border-slate-100">
-                              <span className="text-slate-500">Vehicle</span>
-                              <span className="font-semibold text-slate-900">
-                                {selectedRider.vehicleModel}
+                          {/* Frosted Cab Waiting Card */}
+                          <div className="bg-white/65 backdrop-blur-xl border border-white/85 rounded-2xl p-3.5 text-xs text-slate-600 shadow-[0_6px_20px_-12px_rgba(15,23,42,0.15)] space-y-1">
+                            <div className="flex items-center justify-between">
+                              <span className="font-semibold text-slate-900 inline-flex items-center gap-1.5">
+                                <Lock className="h-3.5 w-3.5 text-pink-600" />
+                                Cab &amp; Escort Waiting
+                              </span>
+                              <span className="font-mono text-[11px] font-semibold text-pink-700 tabular-nums">
+                                {selectedRider.escortId}
                               </span>
                             </div>
-                            <div className="flex items-center justify-between py-2.5 border-b border-slate-100">
-                              <span className="text-slate-500">Driver</span>
-                              <span className="font-semibold text-slate-900">
-                                {selectedRider.driverName}
-                              </span>
+                            <p className="text-[11px] text-slate-600">
+                              {selectedRider.driverName} · Escort: {selectedRider.escortName}
+                            </p>
+                          </div>
+
+                          {/* Mobile Primary CTAs */}
+                          <div className="space-y-2.5 pt-4">
+                            <button
+                              type="button"
+                              onClick={() => handleConfirmSafeArrival(selectedRider.id)}
+                              className="w-full py-3.5 px-4 bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-bold rounded-2xl shadow-[0_12px_26px_-10px_rgba(5,150,105,0.65)] hover:-translate-y-px transition-all flex items-center justify-center gap-2 cursor-pointer"
+                            >
+                              <ShieldCheck className="h-5 w-5" />
+                              Confirm Safe Arrival
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => triggerEscalation(selectedRider.id, 'sos')}
+                              className="w-full py-2.5 px-4 text-xs font-semibold text-rose-700 bg-white/50 hover:bg-red-50/90 border border-rose-200/70 rounded-xl backdrop-blur-md transition-colors cursor-pointer"
+                            >
+                              I need help — trigger immediate SOS
+                            </button>
+                          </div>
+                        </>
+                      ) : selectedRider.status === 'Escalation Active' ? (
+                        /* STATE: ESCALATION ACTIVE */
+                        <>
+                          <div className="text-center space-y-2">
+                            <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-red-500 to-rose-700 text-white mx-auto flex items-center justify-center shadow-[0_12px_28px_-10px_rgba(220,38,38,0.65)]">
+                              <Siren className="h-7 w-7" />
                             </div>
-                            <div className="flex items-center justify-between py-2.5 border-b border-slate-100">
-                              <span className="text-slate-500">Verified Escort</span>
-                              <span className="font-semibold text-slate-900">
-                                {selectedRider.escortName} ({selectedRider.escortId})
-                              </span>
+                            <h2 className="text-xl font-bold text-red-800 pt-1">
+                              Safety Escalation Triggered
+                            </h2>
+                            <p className="text-xs text-slate-600 leading-relaxed max-w-[270px] mx-auto">
+                              No confirmation was received within 15 seconds. Automated response is running.
+                            </p>
+                          </div>
+
+                          <div className="space-y-3 my-4">
+                            {[
+                              {
+                                step: 1,
+                                title: 'Automated IVR Call',
+                                detail: `Dialing ${selectedRider.riderPhoneMasked}`,
+                                time: escalationTimes.step1,
+                              },
+                              {
+                                step: 2,
+                                title: 'Emergency Contact Alert',
+                                detail: `${selectedRider.emergencyContactName} (${selectedRider.emergencyContactRelation})`,
+                                time: escalationTimes.step2,
+                              },
+                              {
+                                step: 3,
+                                title: 'Security Dispatch',
+                                detail: `${selectedRider.qrtUnit} · ${selectedRider.qrtDistanceKm} km away`,
+                                time: escalationTimes.step3,
+                              },
+                            ].map((item) => {
+                              const done = escalationStage >= item.step;
+                              return (
+                                <div
+                                  key={item.step}
+                                  className={`p-3.5 rounded-2xl border backdrop-blur-xl flex items-start justify-between gap-3 transition-all ${
+                                    done
+                                      ? 'bg-white/80 border-red-200 shadow-[0_6px_20px_-10px_rgba(220,38,38,0.3)]'
+                                      : 'bg-white/45 border-white/70 opacity-65'
+                                  }`}
+                                >
+                                  <div className="min-w-0">
+                                    <p className="text-xs font-bold text-slate-900">
+                                      {item.step}. {item.title}
+                                    </p>
+                                    <p className="text-[11px] text-slate-600 mt-0.5 truncate">
+                                      {item.detail}
+                                    </p>
+                                  </div>
+                                  <span
+                                    className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full whitespace-nowrap tabular-nums ${
+                                      done
+                                        ? 'bg-red-100 text-red-700'
+                                        : 'bg-slate-100 text-slate-500'
+                                    }`}
+                                  >
+                                    {done ? item.time ?? 'Active' : 'Queued'}
+                                  </span>
+                                </div>
+                              );
+                            })}
+                          </div>
+
+                          <div className="space-y-2.5">
+                            <button
+                              type="button"
+                              onClick={handleResolveEscalation}
+                              className="w-full py-3.5 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-bold rounded-2xl shadow-[0_12px_26px_-10px_rgba(5,150,105,0.65)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                            >
+                              <CheckCircle2 className="h-5 w-5" />
+                              I Am Safe — Cancel Alert
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setActiveView('command')}
+                              className="w-full py-2.5 px-4 text-xs font-semibold text-slate-700 bg-white/60 hover:bg-white/90 border border-white/80 rounded-xl backdrop-blur-md transition-colors cursor-pointer"
+                            >
+                              View in 24x7 Command Center
+                            </button>
+                          </div>
+                        </>
+                      ) : selectedRider.status === 'Safe Arrival Confirmed' ? (
+                        /* STATE: SAFE ARRIVAL CONFIRMED */
+                        <>
+                          <div className="flex-1 flex flex-col items-center justify-center text-center space-y-3 py-6">
+                            <div className="h-18 w-18 rounded-3xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center shadow-[0_16px_32px_-10px_rgba(16,185,129,0.55)] ring-4 ring-white/80">
+                              <ShieldCheck className="h-9 w-9" />
                             </div>
-                            <div className="flex items-center justify-between py-2.5">
-                              <span className="text-slate-500">Emergency Contact</span>
-                              <span className="font-semibold text-slate-900">
-                                {selectedRider.emergencyContactName}
+                            <h2 className="text-xl font-bold text-slate-900 pt-1">
+                              Safe Arrival Confirmed
+                            </h2>
+                            <p className="text-xs text-slate-600 max-w-[260px] leading-relaxed">
+                              Doorstep Handshake completed at{' '}
+                              <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                                {selectedRider.confirmedAt ?? '02:18:10 IST'}
                               </span>
+                              . Your cab and security escort have been released.
+                            </p>
+                            <div className="w-full mt-4 bg-white/70 backdrop-blur-xl border border-white/90 rounded-2xl p-4 text-left text-xs space-y-2.5 shadow-[0_10px_28px_-14px_rgba(236,72,153,0.2)]">
+                              <div className="flex justify-between">
+                                <span className="text-slate-500">Drop Location</span>
+                                <span className="font-semibold text-slate-900">{selectedRider.dropArea}</span>
+                              </div>
+                              <div className="flex justify-between border-t border-pink-100/70 pt-2">
+                                <span className="text-slate-500">Cab Released</span>
+                                <span className="font-mono font-semibold text-slate-900 tabular-nums">{selectedRider.cabNumber}</span>
+                              </div>
+                              <div className="flex justify-between border-t border-pink-100/70 pt-2">
+                                <span className="text-slate-500">Escort</span>
+                                <span className="font-semibold text-slate-900">{selectedRider.escortName}</span>
+                              </div>
                             </div>
                           </div>
-                        </div>
-
-                        <div className="space-y-3 pt-6">
-                          <p className="text-xs text-slate-500 text-center">
-                            Simulate reaching the home geofence to launch the 15-second confirmation timer.
-                          </p>
                           <button
                             type="button"
                             onClick={() => handleSimulateDropoff(selectedRider.id)}
-                            className="w-full py-3.5 px-4 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                            className="w-full py-3.5 px-4 bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-600 hover:to-rose-600 text-white text-sm font-bold rounded-2xl shadow-[0_12px_26px_-10px_rgba(219,39,119,0.55)] transition-all cursor-pointer"
                           >
-                            <MapPin className="h-4 w-4" />
-                            Arrive &amp; Start 15s Timer
+                            Replay Drop-off Timer
                           </button>
-                        </div>
-                      </>
-                    )}
+                        </>
+                      ) : (
+                        /* STATE: EN ROUTE / SCHEDULED */
+                        <>
+                          <div className="space-y-4">
+                            <div className="bg-white/70 backdrop-blur-xl border border-white/90 rounded-2xl p-4 space-y-3 shadow-[0_10px_28px_-14px_rgba(236,72,153,0.22)]">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pink-100/80 text-pink-700 font-semibold">
+                                  {renderStatusIcon(selectedRider.status)}
+                                  {selectedRider.status}
+                                </span>
+                                <span className="font-mono font-semibold text-slate-600 tabular-nums">
+                                  ETA {selectedRider.etaTime}
+                                </span>
+                              </div>
+                              <div className="h-2.5 bg-pink-100/80 rounded-full overflow-hidden">
+                                <div
+                                  className={`h-full bg-gradient-to-r from-pink-500 via-rose-400 to-fuchsia-500 rounded-full transition-all duration-300 ${
+                                    selectedRider.status === 'En Route' ? 'w-3/4' : 'w-1/4'
+                                  }`}
+                                />
+                              </div>
+                              <div className="flex items-center justify-between text-[11px] text-slate-600">
+                                <span className="truncate max-w-[130px]">{selectedRider.office.split(',')[0]}</span>
+                                <span className="font-semibold text-slate-900">{selectedRider.dropArea}</span>
+                              </div>
+                            </div>
+
+                            <div className="bg-white/65 backdrop-blur-xl border border-white/85 rounded-2xl px-4 py-1 text-xs shadow-[0_8px_24px_-14px_rgba(15,23,42,0.12)]">
+                              <div className="flex items-center justify-between py-3 border-b border-pink-100/70">
+                                <span className="text-slate-500">Vehicle</span>
+                                <span className="font-semibold text-slate-900">
+                                  {selectedRider.vehicleModel}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between py-3 border-b border-pink-100/70">
+                                <span className="text-slate-500">Driver</span>
+                                <span className="font-semibold text-slate-900">
+                                  {selectedRider.driverName}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between py-3 border-b border-pink-100/70">
+                                <span className="text-slate-500">Verified Escort</span>
+                                <span className="font-semibold text-slate-900">
+                                  {selectedRider.escortName} ({selectedRider.escortId})
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between py-3">
+                                <span className="text-slate-500">Emergency Contact</span>
+                                <span className="font-semibold text-slate-900">
+                                  {selectedRider.emergencyContactName}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3 pt-6">
+                            <p className="text-xs text-slate-600 text-center">
+                              Simulate reaching the home geofence to launch the 15-second confirmation timer.
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => handleSimulateDropoff(selectedRider.id)}
+                              className="w-full py-3.5 px-4 bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-600 hover:to-rose-600 text-white text-sm font-bold rounded-2xl shadow-[0_12px_28px_-10px_rgba(219,39,119,0.6)] hover:-translate-y-px transition-all flex items-center justify-center gap-2 cursor-pointer"
+                            >
+                              <MapPin className="h-4 w-4" />
+                              Arrive &amp; Start 15s Timer
+                            </button>
+                          </div>
+                        </>
+                      )}
+                    </div>
+
+                    {/* Home Indicator Bar */}
+                    <div className="relative z-10 pb-2.5 flex justify-center" aria-hidden="true">
+                      <span className="h-1 w-28 rounded-full bg-slate-900/20" />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1533,8 +1696,12 @@ export default function App() {
         {/* VIEW 3: 24x7 SAFETY COMMAND CENTER */}
         {activeView === 'command' && (
           <div className="space-y-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
               <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-pink-100 via-rose-100 to-fuchsia-100 border border-pink-200/80 text-[11px] font-semibold text-pink-800 mb-3 shadow-xs">
+                  <Radio className="h-3 w-3 text-pink-600" />
+                  Live Escalation Monitoring
+                </div>
                 <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900">
                   24x7 Safety Command Center
                 </h1>
@@ -1547,7 +1714,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleResolveEscalation}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 rounded-xl shadow-[0_10px_24px_-10px_rgba(5,150,105,0.6)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     Mark Rider Safe
@@ -1556,7 +1723,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleSimulateDropoff(selectedRider.id)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-600 hover:to-rose-600 rounded-xl shadow-[0_10px_24px_-10px_rgba(219,39,119,0.65)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Simulate Drop-off
                     <ArrowRight className="h-4 w-4" />
@@ -1568,11 +1735,13 @@ export default function App() {
             {/* 3-Step Visual Escalation Pipeline */}
             <section
               aria-label="Automatic Escalation Pipeline"
-              className={`bg-white border rounded-lg p-6 ${
-                escalationStage > 0 ? 'border-red-300' : 'border-slate-200'
+              className={`bg-white/95 backdrop-blur-sm border rounded-2xl p-6 transition-all ${
+                escalationStage > 0
+                  ? 'border-red-300 shadow-[0_16px_38px_-14px_rgba(220,38,38,0.28)]'
+                  : 'border-pink-100 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_14px_34px_-16px_rgba(236,72,153,0.2)]'
               }`}
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-200">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-pink-100">
                 <div>
                   <h2 className="text-base font-bold text-slate-900">
                     Automatic Escalation Sequence
@@ -1584,17 +1753,24 @@ export default function App() {
                   </p>
                 </div>
                 <span
-                  className={`text-xs font-semibold tabular-nums ${
-                    escalationStage > 0 ? 'text-red-700' : 'text-emerald-700'
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-semibold tabular-nums self-start sm:self-auto ${
+                    escalationStage > 0
+                      ? 'bg-red-50 text-red-700 border-red-200'
+                      : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                   }`}
                 >
+                  {escalationStage > 0 ? (
+                    <Siren className="h-3.5 w-3.5" />
+                  ) : (
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                  )}
                   {escalationStage > 0
                     ? `Active · Stage ${escalationStage} of 3`
                     : 'All Riders Nominal'}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-5">
                 {[
                   {
                     step: 1,
@@ -1633,19 +1809,23 @@ export default function App() {
                   return (
                     <div
                       key={stage.step}
-                      className={`p-4 rounded-lg border transition-colors ${
+                      className={`p-5 rounded-xl border transition-all duration-200 ${
                         isTriggered
-                          ? 'bg-red-50/80 border-red-300'
-                          : 'bg-slate-50 border-slate-200'
+                          ? 'bg-gradient-to-br from-red-50 to-rose-50/70 border-red-200 shadow-[0_8px_22px_-12px_rgba(220,38,38,0.28)]'
+                          : 'bg-pink-50/30 border-pink-100/90 hover:border-pink-200'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-2.5">
-                          <Icon
-                            className={`h-5 w-5 shrink-0 ${
-                              isTriggered ? 'text-red-700' : 'text-slate-400'
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={`h-9 w-9 rounded-lg flex items-center justify-center shrink-0 ${
+                              isTriggered
+                                ? 'bg-gradient-to-br from-red-500 to-rose-600 text-white shadow-sm'
+                                : 'bg-white border border-pink-200/70 text-pink-500'
                             }`}
-                          />
+                          >
+                            <Icon className="h-4.5 w-4.5" />
+                          </span>
                           <div>
                             <h3 className="text-sm font-bold text-slate-900">
                               {stage.title}
@@ -1656,8 +1836,10 @@ export default function App() {
                           </div>
                         </div>
                         <span
-                          className={`text-[11px] font-semibold font-mono tabular-nums whitespace-nowrap ${
-                            isTriggered ? 'text-red-700' : 'text-slate-500'
+                          className={`text-[10px] font-semibold font-mono px-2 py-0.5 rounded-full border tabular-nums whitespace-nowrap ${
+                            isTriggered
+                              ? 'bg-red-100 text-red-700 border-red-200'
+                              : 'bg-white text-slate-500 border-slate-200'
                           }`}
                         >
                           {isTriggered
@@ -1667,7 +1849,7 @@ export default function App() {
                             : 'Standby'}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-600 mt-3 leading-relaxed">
+                      <p className="text-xs text-slate-600 mt-3.5 leading-relaxed">
                         {stage.description}
                       </p>
                       <p className="text-[11px] font-mono text-slate-500 mt-3 tabular-nums">
@@ -1681,25 +1863,27 @@ export default function App() {
 
             {/* Corridor Schematic Map + Active Fleet List */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              {/* Inline SVG Corridor Schematic */}
-              <div className="lg:col-span-7 bg-white border border-slate-200 rounded-lg flex flex-col overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-2">
-                    <Building2 className="h-4 w-4 text-slate-500" />
-                    <h2 className="text-sm font-bold text-slate-900">
+              {/* Sleek Dark-Slate Inline SVG Corridor Map */}
+              <div className="lg:col-span-7 bg-[#0E121F] border border-slate-800 rounded-2xl flex flex-col overflow-hidden shadow-[0_20px_44px_-20px_rgba(15,23,42,0.55)]">
+                <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="h-7 w-7 rounded-lg bg-pink-500/20 border border-pink-400/30 flex items-center justify-center text-pink-300">
+                      <Building2 className="h-4 w-4" />
+                    </span>
+                    <h2 className="text-sm font-bold text-white">
                       {mapHub} Night Corridor Schematic
                     </h2>
                   </div>
-                  <div className="inline-flex items-center p-1 bg-slate-100 rounded-md">
+                  <div className="inline-flex items-center p-1 bg-white/5 border border-white/10 rounded-xl">
                     {['Gurugram', 'Bengaluru'].map((hub) => (
                       <button
                         key={hub}
                         type="button"
                         onClick={() => setMapHub(hub)}
-                        className={`px-3 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
+                        className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                           mapHub === hub
-                            ? 'bg-white text-slate-900 shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
+                            ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-xs'
+                            : 'text-slate-300 hover:text-white'
                         }`}
                       >
                         {hub}
@@ -1708,30 +1892,29 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="relative flex-1 min-h-[320px] bg-slate-50 p-4">
+                <div className="relative flex-1 min-h-[320px] p-4 bg-[#0B0F1A]">
                   <svg
                     viewBox="0 0 600 320"
-                    className="w-full h-full min-h-[280px] rounded border border-slate-200 bg-[#F8FAFC]"
+                    className="w-full h-full min-h-[280px] rounded-xl border border-white/10 bg-[#111728]"
                     role="img"
                     aria-label={`${mapHub} corridor cab tracking schematic`}
                   >
-                    {/* Subtle Grid */}
                     <defs>
                       <pattern
-                        id="corridor-grid"
-                        width="40"
-                        height="40"
+                        id="corridor-grid-dark"
+                        width="36"
+                        height="36"
                         patternUnits="userSpaceOnUse"
                       >
                         <path
-                          d="M 40 0 L 0 0 0 40"
+                          d="M 36 0 L 0 0 0 36"
                           fill="none"
-                          stroke="#E2E8F0"
+                          stroke="rgba(244,114,182,0.08)"
                           strokeWidth="0.7"
                         />
                       </pattern>
                     </defs>
-                    <rect width="600" height="320" fill="url(#corridor-grid)" />
+                    <rect width="600" height="320" fill="url(#corridor-grid-dark)" />
 
                     {/* Arterial Roads */}
                     {mapHub === 'Gurugram' ? (
@@ -1739,62 +1922,62 @@ export default function App() {
                         <path
                           d="M 110 70 L 290 125 L 444 210"
                           fill="none"
-                          stroke="#CBD5E1"
+                          stroke="rgba(244,114,182,0.35)"
                           strokeWidth="6"
                           strokeLinecap="round"
                         />
                         <path
                           d="M 110 70 L 312 128 L 276 250"
                           fill="none"
-                          stroke="#CBD5E1"
+                          stroke="rgba(148,163,184,0.35)"
                           strokeWidth="4"
                           strokeLinecap="round"
                           strokeDasharray="6 6"
                         />
-                        <text x="110" y="52" fontSize="11" fontWeight="600" fill="#334155" textAnchor="middle">
+                        <text x="110" y="50" fontSize="11" fontWeight="600" fill="#FCE7F3" textAnchor="middle">
                           DLF Cyber City
                         </text>
-                        <text x="312" y="108" fontSize="10" fill="#64748B" textAnchor="middle">
+                        <text x="312" y="106" fontSize="10" fill="#94A3B8" textAnchor="middle">
                           DLF Phase 4
                         </text>
-                        <text x="444" y="242" fontSize="10" fill="#64748B" textAnchor="middle">
+                        <text x="444" y="242" fontSize="10" fill="#94A3B8" textAnchor="middle">
                           Sector 56
                         </text>
-                        <text x="276" y="278" fontSize="10" fill="#64748B" textAnchor="middle">
+                        <text x="276" y="278" fontSize="10" fill="#94A3B8" textAnchor="middle">
                           Sohna Road
                         </text>
-                        <circle cx="110" cy="70" r="6" fill="#0F172A" />
+                        <circle cx="110" cy="70" r="6" fill="#F472B6" />
                       </>
                     ) : (
                       <>
                         <path
                           d="M 110 70 L 324 160 L 492 134"
                           fill="none"
-                          stroke="#CBD5E1"
+                          stroke="rgba(244,114,182,0.35)"
                           strokeWidth="6"
                           strokeLinecap="round"
                         />
                         <path
                           d="M 110 70 L 324 160 L 276 230"
                           fill="none"
-                          stroke="#CBD5E1"
+                          stroke="rgba(148,163,184,0.35)"
                           strokeWidth="4"
                           strokeLinecap="round"
                           strokeDasharray="6 6"
                         />
-                        <text x="118" y="52" fontSize="11" fontWeight="600" fill="#334155" textAnchor="middle">
+                        <text x="118" y="50" fontSize="11" fontWeight="600" fill="#FCE7F3" textAnchor="middle">
                           Manyata / ORR
                         </text>
-                        <text x="324" y="140" fontSize="10" fill="#64748B" textAnchor="middle">
+                        <text x="324" y="138" fontSize="10" fill="#94A3B8" textAnchor="middle">
                           Indiranagar
                         </text>
-                        <text x="492" y="114" fontSize="10" fill="#64748B" textAnchor="middle">
+                        <text x="492" y="114" fontSize="10" fill="#94A3B8" textAnchor="middle">
                           Whitefield
                         </text>
-                        <text x="276" y="258" fontSize="10" fill="#64748B" textAnchor="middle">
+                        <text x="276" y="258" fontSize="10" fill="#94A3B8" textAnchor="middle">
                           Koramangala
                         </text>
-                        <circle cx="110" cy="70" r="6" fill="#0F172A" />
+                        <circle cx="110" cy="70" r="6" fill="#F472B6" />
                       </>
                     )}
 
@@ -1806,12 +1989,19 @@ export default function App() {
                       const isWait = rider.status === 'Awaiting Confirmation';
                       const isSafe = rider.status === 'Safe Arrival Confirmed';
                       const fill = isEsc
-                        ? '#DC2626'
+                        ? '#F43F5E'
                         : isWait
-                          ? '#D97706'
+                          ? '#F59E0B'
                           : isSafe
-                            ? '#15803D'
-                            : '#0F172A';
+                            ? '#10B981'
+                            : '#F472B6';
+                      const halo = isEsc
+                        ? 'rgba(244,63,94,0.28)'
+                        : isWait
+                          ? 'rgba(245,158,11,0.24)'
+                          : isSafe
+                            ? 'rgba(16,185,129,0.22)'
+                            : 'rgba(244,114,182,0.22)';
                       const isSelected = selectedRider.id === rider.id;
 
                       return (
@@ -1824,20 +2014,20 @@ export default function App() {
                             <circle
                               cx={cx}
                               cy={cy}
-                              r={isEsc ? 22 : 16}
-                              fill={isEsc ? 'rgba(220,38,38,0.16)' : isWait ? 'rgba(217,119,6,0.18)' : 'rgba(15,23,42,0.10)'}
+                              r={isEsc ? 24 : 18}
+                              fill={halo}
                               stroke={fill}
                               strokeWidth="1.5"
                             />
                           )}
-                          <circle cx={cx} cy={cy} r="8" fill={fill} stroke="#FFFFFF" strokeWidth="2" />
+                          <circle cx={cx} cy={cy} r="8" fill={fill} stroke="#0B0F1A" strokeWidth="2.2" />
                           <text
                             x={cx}
-                            y={cy - 14}
+                            y={cy - 15}
                             textAnchor="middle"
                             fontSize="10"
                             fontWeight="600"
-                            fill="#0F172A"
+                            fill="#F8FAFC"
                           >
                             {rider.name.split(' ')[0]} · {rider.cabNumber.slice(-4)}
                           </text>
@@ -1846,30 +2036,33 @@ export default function App() {
                     })}
                   </svg>
                 </div>
-                <div className="px-5 py-3 border-t border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                <div className="px-5 py-3.5 border-t border-white/10 bg-[#0D111C] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
                   <span>
-                    Selected: <strong className="text-slate-900">{selectedRider.name}</strong> · {selectedRider.coords}
+                    Selected: <strong className="text-white">{selectedRider.name}</strong> ·{' '}
+                    <span className="text-pink-200">{selectedRider.coords}</span>
                   </span>
-                  <span className="font-mono tabular-nums text-slate-500">
+                  <span className="font-mono tabular-nums text-slate-400">
                     Nearest Patrol: {selectedRider.qrtUnit} ({selectedRider.qrtDistanceKm} km)
                   </span>
                 </div>
               </div>
 
               {/* Right Active Fleet Watchlist */}
-              <div className="lg:col-span-5 bg-white border border-slate-200 rounded-lg flex flex-col">
-                <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Users className="h-4 w-4 text-slate-500" />
+              <div className="lg:col-span-5 bg-white/95 backdrop-blur-sm border border-pink-100 rounded-2xl flex flex-col shadow-[0_1px_3px_rgba(15,23,42,0.04),0_14px_34px_-16px_rgba(236,72,153,0.2)] overflow-hidden">
+                <div className="px-5 py-4 border-b border-pink-100/80 bg-gradient-to-r from-pink-50/45 via-white to-white flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <span className="h-7 w-7 rounded-lg bg-pink-100/70 flex items-center justify-center text-pink-600">
+                      <Users className="h-4 w-4" />
+                    </span>
                     <h2 className="text-sm font-bold text-slate-900">
                       Active Night Fleet
                     </h2>
                   </div>
-                  <span className="text-xs text-slate-500 tabular-nums">
+                  <span className="text-[11px] font-semibold text-pink-700 bg-pink-50 border border-pink-200/70 px-2.5 py-0.5 rounded-full tabular-nums">
                     {riders.length} vehicles
                   </span>
                 </div>
-                <div className="divide-y divide-slate-200 flex-1 overflow-y-auto">
+                <div className="divide-y divide-pink-100/70 flex-1 overflow-y-auto">
                   {riders.map((rider) => {
                     const isSelected = selectedRider.id === rider.id;
                     return (
@@ -1881,29 +2074,40 @@ export default function App() {
                           setMapHub(rider.hub);
                         }}
                         className={`w-full px-5 py-3.5 text-left transition-colors flex items-center justify-between gap-3 cursor-pointer ${
-                          isSelected ? 'bg-slate-100/80' : 'hover:bg-slate-50'
+                          isSelected
+                            ? 'bg-gradient-to-r from-pink-50/90 to-rose-50/50'
+                            : 'hover:bg-pink-50/40'
                         }`}
                       >
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold text-slate-900 truncate">
-                            {rider.name}
-                          </p>
-                          <p className="text-xs text-slate-500 truncate mt-0.5 tabular-nums">
-                            {rider.hub} · {rider.cabNumber} · Escort {rider.escortName.split(' ')[0]}
-                          </p>
-                        </div>
-                        <div className="inline-flex items-center gap-1.5 shrink-0 text-xs font-semibold">
-                          {renderStatusIcon(rider.status)}
-                          <span className={statusTextColor(rider.status)}>
-                            {rider.status === 'Safe Arrival Confirmed'
-                              ? 'Safe'
-                              : rider.status === 'Awaiting Confirmation'
-                                ? `${countdown}s`
-                                : rider.status === 'Escalation Active'
-                                  ? 'Escalated'
-                                  : rider.status}
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span
+                            className={`h-8 w-8 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 ring-2 ring-white shadow-xs ${rider.avatarTone}`}
+                          >
+                            {rider.initials}
                           </span>
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-slate-900 truncate">
+                              {rider.name}
+                            </p>
+                            <p className="text-xs text-slate-500 truncate mt-0.5 tabular-nums">
+                              {rider.hub} · {rider.cabNumber} · Escort {rider.escortName.split(' ')[0]}
+                            </p>
+                          </div>
                         </div>
+                        <span
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border shrink-0 text-[11px] font-semibold tabular-nums ${getStatusPillClasses(
+                            rider.status
+                          )}`}
+                        >
+                          {renderStatusIcon(rider.status)}
+                          {rider.status === 'Safe Arrival Confirmed'
+                            ? 'Safe'
+                            : rider.status === 'Awaiting Confirmation'
+                              ? `${countdown}s`
+                              : rider.status === 'Escalation Active'
+                                ? 'Escalated'
+                                : rider.status}
+                        </span>
                       </button>
                     );
                   })}
@@ -1914,34 +2118,40 @@ export default function App() {
             {/* Incident & Event Audit Log */}
             <section
               aria-label="Dispatch Audit Log"
-              className="bg-white border border-slate-200 rounded-lg overflow-hidden"
+              className="bg-white/95 backdrop-blur-sm border border-pink-100 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.04),0_14px_34px_-16px_rgba(236,72,153,0.18)] overflow-hidden"
             >
-              <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <UserCheck className="h-4 w-4 text-slate-500" />
+              <div className="px-5 py-4 border-b border-pink-100/80 bg-gradient-to-r from-pink-50/45 via-white to-white flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <span className="h-7 w-7 rounded-lg bg-pink-100/70 flex items-center justify-center text-pink-600">
+                    <UserCheck className="h-4 w-4" />
+                  </span>
                   <h2 className="text-sm font-bold text-slate-900">
                     Live Safety Event Log
                   </h2>
                 </div>
-                <span className="text-xs text-slate-500 tabular-nums">
+                <span className="text-[11px] font-semibold text-slate-600 bg-slate-100/80 border border-slate-200/70 px-2.5 py-0.5 rounded-full tabular-nums">
                   {auditLogs.length} events recorded
                 </span>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-semibold text-slate-500">
+                    <tr className="border-b border-pink-100 bg-pink-50/30 text-[11px] font-semibold text-slate-500 tracking-wide">
                       <th className="py-2.5 px-5 whitespace-nowrap">Time</th>
                       <th className="py-2.5 px-5 whitespace-nowrap">Rider</th>
                       <th className="py-2.5 px-5 whitespace-nowrap">Source</th>
                       <th className="py-2.5 px-5">Event Detail</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200 text-xs">
+                  <tbody className="divide-y divide-pink-100/70 text-xs">
                     {auditLogs.map((log) => (
                       <tr
                         key={log.id}
-                        className={log.severity === 'critical' ? 'bg-red-50/50' : ''}
+                        className={`transition-colors ${
+                          log.severity === 'critical'
+                            ? 'bg-red-50/60 hover:bg-red-50'
+                            : 'hover:bg-pink-50/30'
+                        }`}
                       >
                         <td className="py-3 px-5 font-mono text-slate-600 tabular-nums whitespace-nowrap">
                           {log.time}
@@ -1950,8 +2160,10 @@ export default function App() {
                           {log.riderName}
                           <span className="font-normal text-slate-500"> · {log.hub}</span>
                         </td>
-                        <td className="py-3 px-5 text-slate-600 whitespace-nowrap">
-                          {log.actor}
+                        <td className="py-3 px-5 whitespace-nowrap">
+                          <span className="inline-flex px-2 py-0.5 rounded-md bg-pink-50/80 border border-pink-100 text-pink-800 font-medium">
+                            {log.actor}
+                          </span>
                         </td>
                         <td
                           className={`py-3 px-5 leading-relaxed ${
